@@ -13,10 +13,12 @@ verses = [
 arabic, english = random.choice(verses)
 
 r = requests.get("https://pixabay.com/api/videos/", params={
-    "key": PIXABAY, "q": "ocean waves night sky nature",
-    "per_page": 50, "safesearch": "true",
+    "key": PIXABAY, "q": "ocean", "per_page": 50,
 }, timeout=30)
+print(r.status_code)
+print(r.text[:500])
 hits = [h for h in r.json()["hits"] if h["videos"]["large"]["height"] >= h["videos"]["large"]["width"]]
+print("vertical:", len(hits))
 hit = random.choice(hits)
 url = hit["videos"]["large"]["url"]
 open("bg.mp4", "wb").write(requests.get(url, timeout=120).content)
