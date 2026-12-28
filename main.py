@@ -1,7 +1,5 @@
 import os, random, glob, subprocess, requests
 from PIL import Image, ImageDraw, ImageFont
-import arabic_reshaper
-from bidi.algorithm import get_display
 
 TOKEN = os.environ["TELEGRAM_TOKEN"]
 CHAT = os.environ["TELEGRAM_CHAT_ID"]
@@ -25,7 +23,7 @@ fonts = glob.glob("/usr/share/fonts/**/Noto*Arabic*.ttf", recursive=True)
 print(fonts)
 font = ImageFont.truetype(fonts[0], 110)
 
-lines = [get_display(arabic_reshaper.reshape(l)) for l in text.split("\n")]
+lines = text.split("\n")
 y = H // 2 - 160
 for line in lines:
     box = d.textbbox((0, 0), line, font=font)
